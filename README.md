@@ -20,11 +20,14 @@ Open `http://localhost:4173`. No build step, package installation, API keys or b
 - `projects.js`: project summaries, findings, gallery images and repository links.
 - `style.css`: responsive layout, typography and motion styles.
 - `app.js`: project filtering, accessible project dialogs, workflow tabs and the original Canvas data sculpture.
+- `experience.css` and `experience.js`: light and dark palettes, the circular theme transition, layered report showcase, project selection and scroll choreography.
 - `assets/`: optimized report screenshots, portrait and self-hosted fonts.
 
 ## Accessibility and performance
 
-The website supports keyboard navigation, native modal focus management, mobile navigation, reduced-motion preferences and a manual motion toggle. The decorative Canvas illustration pauses when offscreen or when the page is hidden. Report images are optimized as WebP and gallery views load on demand. Project repositories remain reachable when JavaScript is disabled.
+The first visit uses a light palette, with a dark technical chapter and a persistent light/dark theme control. Theme and motion choices are stored locally in the visitor’s browser.
+
+The website supports keyboard navigation, native modal focus management, mobile navigation, reduced-motion preferences and a manual motion toggle. The hero rotates between project previews, pausing during hover, focus, manual selection, an open project brief, reduced motion or offscreen viewing. The decorative Canvas illustration pauses when offscreen or when the page is hidden. Report images are optimized as WebP and gallery views load on demand. Project repositories remain reachable when JavaScript is disabled.
 
 ## Content and credits
 

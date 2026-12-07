@@ -112,19 +112,21 @@
   const project=(p,angle,tilt)=> {const c=Math.cos(angle),s=Math.sin(angle),x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c;const y=p[1]*Math.cos(tilt)-z*Math.sin(tilt),zz=p[1]*Math.sin(tilt)+z*Math.cos(tilt);const perspective=3.5/(3.5-zz*.35),radius=Math.min(w*.385,h*.365);return [w*.51+x*radius*perspective,h*.49+y*radius*perspective,zz];};
   function draw(){
     if(!ctx||!w||!h)return;ctx.clearRect(0,0,w,h);
+    const dark=document.documentElement.dataset.theme==='dark';
+    const lineRGB=dark?'177,205,210':'45,83,61', dotRGB=dark?'222,236,236':'35,72,52', accentRGB=dark?'204,250,131':'67,107,37';
     const angle=time*.115+pointerX*.1,tilt=.24+pointerY*.08;
     const projected=points.map(p=>project(p,angle,tilt));
     // The orbital curves add a spatial frame around the point network.
     for(let ring=0;ring<3;ring++){
       ctx.beginPath();
       for(let k=0;k<=160;k++){const a=k/160*Math.PI*2,inc=[.31,1.22,-.93][ring],r=1.17,p=[Math.cos(a)*r,Math.sin(a)*Math.sin(inc)*r,Math.sin(a)*Math.cos(inc)*r],v=project(p,angle*.45,tilt);if(k===0)ctx.moveTo(v[0],v[1]);else ctx.lineTo(v[0],v[1]);}
-      ctx.strokeStyle=ring===0?'rgba(204,250,131,.22)':'rgba(166,191,203,.15)';ctx.lineWidth=.7;ctx.stroke();
+      ctx.strokeStyle=`rgba(${ring===0?accentRGB:lineRGB},${dark?.22:.3})`;ctx.lineWidth=.7;ctx.stroke();
       const a=time*.28+ring*2,inc=[.31,1.22,-.93][ring],v=project([Math.cos(a)*1.17,Math.sin(a)*Math.sin(inc)*1.17,Math.sin(a)*Math.cos(inc)*1.17],angle*.45,tilt);
-      ctx.beginPath();ctx.arc(v[0],v[1],ring===0?3:2,0,Math.PI*2);ctx.fillStyle=ring===0?'#ccfa83':'#c6d8dc';ctx.shadowColor='#ccfa83';ctx.shadowBlur=ring===0?14:0;ctx.fill();ctx.shadowBlur=0;
+      ctx.beginPath();ctx.arc(v[0],v[1],ring===0?3:2,0,Math.PI*2);ctx.fillStyle=`rgb(${ring===0?accentRGB:dotRGB})`;ctx.shadowColor=`rgb(${accentRGB})`;ctx.shadowBlur=ring===0?14:0;ctx.fill();ctx.shadowBlur=0;
     }
-    for(const [i,j] of edges){const a=projected[i],b=projected[j],depth=(a[2]+b[2])/2;ctx.strokeStyle=`rgba(177,205,210,${.024+(depth+1)*.052})`;ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
-    projected.map((p,i)=>[...p,i]).sort((a,b)=>a[2]-b[2]).forEach(([x,y,z,i])=>{const green=i%19===0;ctx.beginPath();ctx.arc(x,y,(green?1.65:.6)+(z+1)*.55,0,Math.PI*2);ctx.fillStyle=green?`rgba(204,250,131,${.3+(z+1)*.3})`:`rgba(222,236,236,${.1+(z+1)*.3})`;ctx.fill();});
-    const center=project([0,0,0],angle,tilt);ctx.strokeStyle='rgba(204,250,131,.4)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(center[0]-7,center[1]);ctx.lineTo(center[0]+7,center[1]);ctx.moveTo(center[0],center[1]-7);ctx.lineTo(center[0],center[1]+7);ctx.stroke();
+    for(const [i,j] of edges){const a=projected[i],b=projected[j],depth=(a[2]+b[2])/2;ctx.strokeStyle=`rgba(${lineRGB},${.04+(depth+1)*.065})`;ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+    projected.map((p,i)=>[...p,i]).sort((a,b)=>a[2]-b[2]).forEach(([x,y,z,i])=>{const green=i%19===0;ctx.beginPath();ctx.arc(x,y,(green?1.65:.6)+(z+1)*.55,0,Math.PI*2);ctx.fillStyle=`rgba(${green?accentRGB:dotRGB},${.15+(z+1)*.3})`;ctx.fill();});
+    const center=project([0,0,0],angle,tilt);ctx.strokeStyle=`rgba(${accentRGB},.4)`;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(center[0]-7,center[1]);ctx.lineTo(center[0]+7,center[1]);ctx.moveTo(center[0],center[1]-7);ctx.lineTo(center[0],center[1]+7);ctx.stroke();
   }
   function loop(stamp){frame=0;if(!motionEnabled||!orbVisible||document.hidden)return;if(stamp-last>31){time+=Math.min((stamp-last)/1000,.05);last=stamp;draw();}frame=requestAnimationFrame(loop);}
   function syncOrb(){if(frame)cancelAnimationFrame(frame);frame=0;last=performance.now();if(motionEnabled&&orbVisible&&!document.hidden)frame=requestAnimationFrame(loop);else draw();}
@@ -133,7 +135,8 @@
   $('.data-sculpture').addEventListener('pointermove',event=>{const r=canvas.getBoundingClientRect();pointerX=(event.clientX-r.left)/r.width-.5;pointerY=(event.clientY-r.top)/r.height-.5;if(!motionEnabled)draw();});
   $('.data-sculpture').addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
   document.addEventListener('visibilitychange',syncOrb);
-  function applyMotion(){document.documentElement.classList.toggle('motion-paused',!motionEnabled);const toggle=$('#motion-toggle');toggle.textContent=motionEnabled?'Pause motion':'Enable motion';toggle.setAttribute('aria-pressed',String(!motionEnabled));syncOrb();}
+  document.addEventListener('portfolio:themechange',syncOrb);
+  function applyMotion(){document.documentElement.classList.toggle('motion-paused',!motionEnabled);const toggle=$('#motion-toggle');toggle.textContent=motionEnabled?'Pause motion':'Enable motion';toggle.setAttribute('aria-pressed',String(!motionEnabled));syncOrb();document.dispatchEvent(new CustomEvent('portfolio:motionchange',{detail:{enabled:motionEnabled}}));}
   $('#motion-toggle').addEventListener('click',()=>{motionEnabled=!motionEnabled;try{localStorage.setItem('portfolio-motion',motionEnabled?'on':'off');}catch(_){}applyMotion();});
   mediaQuery.addEventListener('change',event=>{motionEnabled=!event.matches;applyMotion();});applyMotion();
 })();
