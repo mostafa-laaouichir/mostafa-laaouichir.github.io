@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mostafa-laaouichir.github.io/sitemap.xml
