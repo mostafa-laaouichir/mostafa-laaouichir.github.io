@@ -25,3 +25,17 @@ dialog{background:var(--surface);border-color:var(--line);color:var(--paper);box
 @media(prefers-reduced-motion:reduce){.report-stack,.main-report{animation:none!important}.motion-ready .project-card.reveal{filter:none;opacity:1;transform:none}}
 
 @media(max-width:540px){.contact-card:first-child strong{font-size:15px;overflow-wrap:normal;word-break:normal}}
+
+/* Focus the presentation on projects, experience, skills and contact. */
+.hero{grid-template-columns:1fr 1.12fr;column-gap:46px}.hero h1{font-size:clamp(65px,6.8vw,114px)}
+.hero-visual{height:560px;margin-top:-10px}.main-report{width:96%;left:2%;top:80px}.showcase-arrow{top:43%;width:48px;height:48px}.showcase-prev{left:-26px}.showcase-next{right:-26px}
+.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.skill-card,.skill-business,.skill-languages{grid-column:auto;padding:24px;min-height:206px;border-top-width:3px}.skill-workflow{--skill-accent:#2d7861}.skill-card h3{font-family:Space,Arial,sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.025em;margin-bottom:19px;min-height:26px}.skill-card ul{gap:8px;align-content:flex-start}.skill-card li{font-family:Manrope,Arial,sans-serif;font-size:13px;font-weight:500;line-height:1.5;padding:6px 11px;border:0;letter-spacing:0;max-width:100%}.skill-card:hover,.motion-ready .skill-card.visible:hover{transform:none;box-shadow:none}.skill-card:nth-child(n){transition-delay:0s}
+.resume-card .contact-label{text-transform:none;font-size:12px}.resume-card strong{font-size:clamp(16px,1.4vw,22px)}
+@media(min-width:1700px){.hero-visual{height:620px}.main-report{top:90px}}
+@media(max-width:1200px){.hero{column-gap:34px}.hero-visual{height:510px}.main-report{top:85px}.showcase-arrow{top:42%;width:46px;height:46px}.showcase-prev{left:-24px}.showcase-next{right:-24px}.skills-grid{gap:18px}.skill-card{padding:22px;min-height:215px}}
+@media(max-width:1000px){.hero{grid-template-columns:1.08fr 1fr;column-gap:28px}.hero h1{font-size:clamp(64px,7.1vw,80px)}.hero-visual{height:470px}.main-report{top:90px}.showcase-arrow{top:39%;width:44px;height:44px}.showcase-prev{left:-21px}.showcase-next{right:-21px}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-card{min-height:200px}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(60px,11.8vw,93px)}.hero-visual{height:400px;margin-top:28px;max-width:590px}.main-report{width:91%;left:4.5%;top:38px}.showcase-arrow{top:46%}.showcase-prev{left:-12px}.showcase-next{right:-12px}.skill-card h3{font-size:20px}.skill-card li{font-size:13px}.skill-card{min-height:205px}}
+@media(max-width:540px){.hero h1{font-size:clamp(52px,12.8vw,69px)}.hero-visual{height:280px;max-width:370px;margin-top:25px}.main-report{width:88%;left:6%;top:24px}.showcase-arrow{top:43%}.showcase-prev{left:-14px}.showcase-next{right:-14px}.report-chrome{font-size:10px}.skills-grid{grid-template-columns:1fr;gap:15px}.skill-card{min-height:0;padding:23px}.skill-card h3{font-size:20px;margin-bottom:17px;min-height:0}.skill-card li{font-size:13px}.resume-card strong{font-size:16px}}
+
+/* Keep the headline in three deliberate lines as the preview expands. */
+@media(min-width:801px){.hero{grid-template-columns:1.03fr 1fr;column-gap:36px}.hero h1{font-size:clamp(58px,6.35vw,105px)}}

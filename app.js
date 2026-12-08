@@ -8,7 +8,6 @@
   const repo = p => `https://github.com/mostafa-laaouichir/${p.slug}`;
   const mediaQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let motionEnabled = !mediaQuery.matches;
-  try { if (localStorage.getItem('portfolio-motion')) motionEnabled = localStorage.getItem('portfolio-motion') === 'on'; } catch (_) {}
   document.documentElement.classList.add('motion-ready');
 
   const grid = $('#projects-grid');
@@ -64,27 +63,6 @@
   window.addEventListener('hashchange',()=> { const slug=location.hash.match(/^#project\/(.+)$/)?.[1]; if (slug) openCase(slug,false); else if (dialog.open) dialog.close(); });
   const initialSlug=location.hash.match(/^#project\/(.+)$/)?.[1]; if (initialSlug) openCase(initialSlug,false);
 
-  const steps = {
-    prepare:{kicker:'BUILD A RELIABLE BASE',title:'Clean inputs. Clear definitions.',text:'Load ERP extracts with BULK INSERT, consolidate sources in SQL views, and check keys, types and totals before the data reaches Power BI.',tags:['SQL Server','BULK INSERT','Power Query'],node:1},
-    model:{kicker:'GIVE THE DATA STRUCTURE',title:'Connected facts. Consistent measures.',text:'Define table grain, shared dimensions and relationships. Keep sales, balances, stock and targets distinct, and choose Import or DirectQuery for the reporting context.',tags:['Dimensional modeling','DAX','Import / DirectQuery'],node:2},
-    analyze:{kicker:'MAKE THE COMPARISON MEANINGFUL',title:'Ask what changed—and why it matters.',text:'Investigate variance, seasonality, concentration and aging. Align cutoff dates, units and target bases, then reconcile the headline measures to independent controls.',tags:['Variance analysis','Comparable periods','Reconciliation'],node:2},
-    decide:{kicker:'CLOSE THE LOOP',title:'Turn a finding into a next step.',text:'State the observation, its business implication and a practical follow-up. Keep assumptions visible and distinguish a recommendation from a measured business outcome.',tags:['Business context','Priorities','Actionable reporting'],node:3}
-  };
-  function setStep(button) {
-    const step=steps[button.dataset.step];
-    $$('.process-tabs button').forEach(b=> { const chosen=b===button; b.setAttribute('aria-selected',String(chosen)); b.tabIndex=chosen?0:-1; });
-    const panel=$('#process-panel'); panel.setAttribute('aria-labelledby',button.id);
-    panel.innerHTML=`<p class="process-kicker">${step.kicker}</p><h3>${step.title}</h3><p>${step.text}</p><div class="process-tags">${step.tags.map(tag=>`<span>${tag}</span>`).join('')}</div>`;
-    $$('.flow-node').forEach((node,i)=>node.classList.toggle('active',i===step.node));
-    if (motionEnabled) panel.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
-  }
-  const tabs=$$('.process-tabs button');
-  tabs.forEach((button,index)=> { button.addEventListener('click',()=>setStep(button)); button.addEventListener('keydown',event=> {
-    let next; if (event.key==='ArrowRight') next=(index+1)%tabs.length; if(event.key==='ArrowLeft') next=(index+tabs.length-1)%tabs.length;
-    if(event.key==='Home') next=0; if(event.key==='End') next=tabs.length-1;
-    if(next!==undefined){event.preventDefault();tabs[next].focus();setStep(tabs[next]);}
-  }); });
-
   const menu=$('.menu-toggle'), navigation=$('#navigation');
   function closeMenu(){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');navigation.classList.remove('open');}
   menu.addEventListener('click',()=> {const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');navigation.classList.toggle('open',open);});
@@ -135,7 +113,6 @@
   $('.data-sculpture').addEventListener('pointermove',event=>{const r=canvas.getBoundingClientRect();pointerX=(event.clientX-r.left)/r.width-.5;pointerY=(event.clientY-r.top)/r.height-.5;if(!motionEnabled)draw();});
   $('.data-sculpture').addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
   document.addEventListener('visibilitychange',syncOrb);
-  function applyMotion(){document.documentElement.classList.toggle('motion-paused',!motionEnabled);const toggle=$('#motion-toggle');toggle.textContent=motionEnabled?'Pause motion':'Enable motion';toggle.setAttribute('aria-pressed',String(!motionEnabled));syncOrb();document.dispatchEvent(new CustomEvent('portfolio:motionchange',{detail:{enabled:motionEnabled}}));}
-  $('#motion-toggle').addEventListener('click',()=>{motionEnabled=!motionEnabled;try{localStorage.setItem('portfolio-motion',motionEnabled?'on':'off');}catch(_){}applyMotion();});
+  function applyMotion(){document.documentElement.classList.toggle('motion-paused',!motionEnabled);syncOrb();document.dispatchEvent(new CustomEvent('portfolio:motionchange',{detail:{enabled:motionEnabled}}));}
   mediaQuery.addEventListener('change',event=>{motionEnabled=!event.matches;applyMotion();});applyMotion();
 })();
