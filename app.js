@@ -112,7 +112,7 @@
   const project=(p,angle,tilt)=> {const c=Math.cos(angle),s=Math.sin(angle),x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c;const y=p[1]*Math.cos(tilt)-z*Math.sin(tilt),zz=p[1]*Math.sin(tilt)+z*Math.cos(tilt);const perspective=3.5/(3.5-zz*.35),radius=Math.min(w*.385,h*.365);return [w*.51+x*radius*perspective,h*.49+y*radius*perspective,zz];};
   function draw(){
     if(!ctx||!w||!h)return;ctx.clearRect(0,0,w,h);
-    const dark=document.documentElement.dataset.theme==='dark';
+    const dark=false;
     const lineRGB=dark?'177,205,210':'45,83,61', dotRGB=dark?'222,236,236':'35,72,52', accentRGB=dark?'204,250,131':'67,107,37';
     const angle=time*.115+pointerX*.1,tilt=.24+pointerY*.08;
     const projected=points.map(p=>project(p,angle,tilt));
@@ -135,7 +135,6 @@
   $('.data-sculpture').addEventListener('pointermove',event=>{const r=canvas.getBoundingClientRect();pointerX=(event.clientX-r.left)/r.width-.5;pointerY=(event.clientY-r.top)/r.height-.5;if(!motionEnabled)draw();});
   $('.data-sculpture').addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
   document.addEventListener('visibilitychange',syncOrb);
-  document.addEventListener('portfolio:themechange',syncOrb);
   function applyMotion(){document.documentElement.classList.toggle('motion-paused',!motionEnabled);const toggle=$('#motion-toggle');toggle.textContent=motionEnabled?'Pause motion':'Enable motion';toggle.setAttribute('aria-pressed',String(!motionEnabled));syncOrb();document.dispatchEvent(new CustomEvent('portfolio:motionchange',{detail:{enabled:motionEnabled}}));}
   $('#motion-toggle').addEventListener('click',()=>{motionEnabled=!motionEnabled;try{localStorage.setItem('portfolio-motion',motionEnabled?'on':'off');}catch(_){}applyMotion();});
   mediaQuery.addEventListener('change',event=>{motionEnabled=!event.matches;applyMotion();});applyMotion();
